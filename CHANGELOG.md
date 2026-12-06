@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`Toaster`: Tab no longer bounces back from an open toast** (STU-1251).
+  sonner sends focus back to wherever it came from when focus leaves the
+  toast list. Keyboard users who tabbed onto a toast and pressed Tab again
+  ended up where they started, and could not reach anything after the
+  toaster until the toast closed. Tab and Shift+Tab now move on past the
+  toast, and clicks away go where they land. The hotkey path is unchanged:
+  Alt+T still jumps to the toasts, and leaving returns focus to where the
+  user was. `Toaster` now renders a `display: contents` wrapper around
+  sonner's `<section>`. It adds no layout box, but a selector that expects the
+  section as a direct child of its mount point will need updating. No API
+  change.
+
+### Changed
+
+- **Test environment: jsdom 30.0.1 → 30.1.3.** jsdom 30.1 sets `relatedTarget`
+  on focus events, which is what exposed the bug above.
+
 ## [0.40.0] - 2026-10-03
 
 No breaking changes. Client-side navigation for `Breadcrumb` and a new

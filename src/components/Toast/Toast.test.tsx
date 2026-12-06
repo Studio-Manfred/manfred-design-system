@@ -96,5 +96,51 @@ describe('Toast (sonner wrapper)', () => {
       await user.keyboard('{Enter}');
       expect(onUndo).toHaveBeenCalledOnce();
     });
+
+    // STU-1251: sonner refocuses the element focus came from whenever focus
+    // leaves the list. Right for the Alt+T shortcut, a trap for Tab users.
+    it('Shift+Tab out of a toast lands on the previous element', async () => {
+      const user = userEvent.setup();
+      render(
+        <>
+          <button type="button">Before</button>
+          <Toaster />
+          <button type="button">After</button>
+        </>,
+      );
+      toast('Queued');
+      const message = await screen.findByText('Queued');
+      screen.getByRole('button', { name: 'After' }).focus();
+      await user.tab({ shift: true });
+      expect(message.closest('li')).toHaveFocus();
+      await user.tab({ shift: true });
+      expect(screen.getByRole('button', { name: 'Before' })).toHaveFocus();
+    });
+
+    it('after Alt+T, leaving the toasts returns focus to where the user was', async () => {
+      const user = userEvent.setup();
+      render(
+        <>
+          <button type="button">Before</button>
+          <Toaster />
+          <button type="button">After</button>
+        </>,
+      );
+      toast('Queued');
+      const message = await screen.findByText('Queued');
+      const before = screen.getByRole('button', { name: 'Before' });
+      before.focus();
+      await user.keyboard('{Alt>}t{/Alt}');
+      expect(message.closest('ol')).toHaveFocus();
+      await user.tab(); // into the toast
+      await user.tab(); // out of the toaster
+      expect(before).toHaveFocus();
+    });
+
+    it('the focus wrapper adds no layout box', () => {
+      render(<Toaster />);
+      const section = document.querySelector('section[aria-label^="Notifications"]')!;
+      expect(section.parentElement).toHaveStyle({ display: 'contents' });
+    });
   });
 });

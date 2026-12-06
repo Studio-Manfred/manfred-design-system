@@ -4,6 +4,15 @@ import userEvent from '@testing-library/user-event';
 import { Toaster, toast } from './Toast';
 
 describe('Toast (sonner wrapper)', () => {
+  // sonner's toast store is global, and removing a toast schedules a 200 ms
+  // timer (TIME_BEFORE_UNMOUNT) that calls setState on the Toaster. Dismiss
+  // everything and wait for the removal while jsdom is still alive. Otherwise
+  // the timer can fire after the file tears down: "window is not defined".
+  afterEach(async () => {
+    toast.dismiss();
+    await waitFor(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull());
+  });
+
   it('renders a Toaster region', () => {
     render(<Toaster />);
     // sonner exposes section[aria-label="Notifications"] by default
@@ -45,10 +54,6 @@ describe('Toast (sonner wrapper)', () => {
   });
 
   describe('announcement and keyboard', () => {
-    afterEach(() => {
-      toast.dismiss();
-    });
-
     it('the region is a polite live region announcing additions', () => {
       render(<Toaster />);
       const region = document.querySelector('section[aria-label^="Notifications"]')!;

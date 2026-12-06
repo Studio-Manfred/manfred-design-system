@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.40.1] - 2026-12-06
+
+No breaking changes. Keyboard fix for `Toaster` and a dev dependency sweep.
+
 ### Fixed
 
 - **`Toaster`: Tab no longer bounces back from an open toast** (STU-1251).

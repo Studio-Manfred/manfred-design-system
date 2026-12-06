@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Dev dependency sweep.** In-range lockfile refresh that replaces the open
+  Dependabot PRs: Vite 8.4.1, vitest 4.1.12, React (dev) 19.3.1, undici
+  8.14.1, follow-redirects 1.16.3, fast-uri 3.1.9, source-map-js 1.3.0,
+  brace-expansion 1.1.22, plus the dev minor/patch group. No `package.json`
+  range changes. The published package is unaffected.
 - **Test environment: jsdom 30.0.1 → 30.1.3.** jsdom 30.1 sets `relatedTarget`
   on focus events, which is what exposed the bug above.
 

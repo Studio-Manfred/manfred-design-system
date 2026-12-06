@@ -4,6 +4,20 @@ Snapshot of where the repo stands. Update this file at the end of each
 working session so the next one picks up cleanly (see `CLAUDE.md` →
 Memory).
 
+## 2026-12-06 — v0.40.1 shipped (Toast keyboard fix + Dependabot sweep) · Storybook 11 in draft
+
+`main` at `38bb09d4`. **v0.40.1 is published** (publish.yml, GitHub Packages 21:47 UTC). Pages and Chromatic are green.
+
+- **#136, STU-1251 (Done):** Tab from an open toast went back to the previous element. sonner refocuses `relatedTarget` when focus leaves the list. Fixed with a `display: contents` wrapper in `Toaster`, which keeps sonner's return only when focus came in via Alt+T (focus on `ol[data-sonner-toaster]`). Covered by unit tests plus the `KeyboardTabPast` play function, which fails in Chromium without the fix.
+- **#140, Dependabot sweep:** lockfile-only `npm update` that replaced #110, #128, #130–135 and #137–139 (all closed). Chromatic showed 7 changes because TurboSnap was off and every story was re-shot. A local pixel diff of all 305 stories found none (load-timing flakes).
+- **#142:** release PR. v0.40.0 (2026-10-03) through v0.39 / v0.38 were not logged here. See CHANGELOG.
+
+**Open / next pickup**
+- **Draft #141, Storybook 11.0.2:** migration done. `test:storybook` 250/305: (1) 43 failures from seven meta-level `region: enabled: true` overrides that the STU-131 bridge had silently disabled since May. Proposal: delete them. (2) 12 real axe-core 4.14 findings: `label-content-name-mismatch` on the AppHeader avatar buttons, the NotificationBell trigger and the interactive Card; `color-contrast` on Button › All Variants; `landmark-unique` on Landing › Error; `aria-hidden-focus` on the Radix focus guard in NavigationMenu. **Needs Jens's naming decisions.** Worktree `../manfred-design-system-sb11`.
+- **STU-707 vitest 5:** unblocked once #141 lands (addon-vitest 11 accepts `^5`). Dependabot #78–80.
+- Still In Progress, no branch: STU-1233 (ChartContainer fallback table hidden by `role="img"`), STU-1232 (Icon glyphs), STU-1207, STU-1208.
+- Older bug spotted, no ticket yet: `Toaster` spreads `{...props}` after the merged `toastOptions`, so a consumer's `toastOptions` drops the DS intent classes.
+
 ## 2026-09-29 — STU-978 role system + ds-designer installed
 
 Branch `feat/STU-978-role-system-install`. Surgical install (not full `bootstrap overlay`, which would have added conflicting `eslint.config.js`, `playwright.config.ts`, `vercel.json`, etc. that the DS repo's mature setup doesn't need). Added:

@@ -28,17 +28,6 @@ const preview: Preview = {
     docs: {
       source: { type: 'code', excludeDecorators: true },
     },
-    options: {
-      storySort: {
-        order: [
-          'Welcome',
-          'Foundation', ['Tokens', 'Typography', 'Logo', 'Theming', 'Accessibility', 'Motion', 'FormPatterns'],
-          'Layout', ['Stack', 'Container', 'Grid', 'PageShell', 'PageBackground'],
-          'Components',
-          'Examples',
-        ],
-      },
-    },
     controls: {
       matchers: {
         color: /(background|color)$/i,

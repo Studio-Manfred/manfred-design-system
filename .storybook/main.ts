@@ -24,6 +24,7 @@ const config: StorybookConfig = {
     }
     return config;
   },
+  storySorts: [{ order: ['Welcome', 'Foundation', ['Tokens', 'Typography', 'Logo', 'Theming', 'Accessibility', 'Motion', 'FormPatterns'], 'Layout', ['Stack', 'Container', 'Grid', 'PageShell', 'PageBackground'], 'Components', 'Examples'] }],
 };
 
 export default config;

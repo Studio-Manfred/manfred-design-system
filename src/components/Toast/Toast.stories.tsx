@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { userEvent, within, expect } from 'storybook/test';
+import { userEvent, within, expect, waitFor } from 'storybook/test';
 import { Toaster, toast } from './Toast';
 import { Button } from '../Button';
 
@@ -158,6 +158,46 @@ export const Persistent: Story = {
         Show persistent
       </Button>
       <Toaster />
+    </>
+  ),
+};
+
+export const KeyboardTabPast: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Each open toast is one Tab stop between the surrounding controls. ' +
+          'Tab moves on past it, never back to where the user started (STU-1251). ' +
+          'The hotkey (Alt+T) still jumps to the toasts and returns focus on leave.',
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const fire = canvas.getByRole('button', { name: 'Show toast' });
+    const next = canvas.getByRole('button', { name: 'Next control' });
+    // sonner's toast store is global: clear toasts left by earlier stories so
+    // ours is the only Tab stop in the region.
+    toast.dismiss();
+    await waitFor(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull());
+    await userEvent.click(fire);
+    const message = await within(document.body).findByText('Changes saved');
+    // From the trigger, Tab lands on the toast itself (the <li>).
+    fire.focus();
+    await userEvent.tab();
+    await waitFor(() => expect(message.closest('li')).toHaveFocus());
+    // Tab again moves forward to the next control, not back to the trigger.
+    await userEvent.tab();
+    await waitFor(() => expect(next).toHaveFocus());
+  },
+  render: () => (
+    <>
+      <Button variant="brand" onClick={() => toast('Changes saved', { duration: 100000 })}>
+        Show toast
+      </Button>
+      <Toaster />
+      <Button variant="outline">Next control</Button>
     </>
   ),
 };

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { deriveInitials } from './initials';
 
 const avatarVariants = cva(
   [
@@ -73,16 +74,6 @@ export interface AvatarProps
  * - "M" → "M"
  * - "" → ""
  */
-function deriveInitials(input: string): string {
-  return input
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join('')
-    .toUpperCase();
-}
-
 /**
  * Compact identity badge — a person or account represented by an image
  * with an initials fallback.

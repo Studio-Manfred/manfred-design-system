@@ -35,9 +35,11 @@ describe('NotificationBell — trigger', () => {
     expect(badge).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it('honours an explicit unreadCount and caps the badge at 9+', () => {
+  // label-content-name-mismatch: speech-input users say what they see, so the
+  // name has to contain the badge text. Under the cap the count already does.
+  it('honours an explicit unreadCount and caps the badge at 9+, which leads the name', () => {
     render(<NotificationBell items={[]} unreadCount={12} />);
-    const bell = screen.getByRole('button', { name: 'Notifications, 12 unread' });
+    const bell = screen.getByRole('button', { name: '9+ Notifications, 12 unread' });
     expect(bell.querySelector('[data-slot="notification-indicator"]')).toHaveTextContent('9+');
   });
 

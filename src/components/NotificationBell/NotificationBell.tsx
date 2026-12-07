@@ -149,7 +149,9 @@ function NotificationRow({
  *
  * Accessibility:
  * - The bell is a `<button>` named `"<label>, N unread"` (just `label` when
- *   nothing is unread); the visual badge / dot is `aria-hidden`.
+ *   nothing is unread); the visual badge / dot is `aria-hidden`. Over 9 the
+ *   badge shows "9+", and that text leads the name (`"9+ <label>, N unread"`)
+ *   so speech-input users can say what they see (WCAG 2.5.3).
  * - Enter / Space open the panel, a `role="dialog"` labelled by its heading;
  *   focus moves into it, Tab walks the items, Esc closes and returns focus.
  * - Unread rows carry a visually hidden "Unread" cue (colour is not the only
@@ -200,7 +202,10 @@ export const NotificationBell = React.forwardRef<HTMLButtonElement, Notification
     };
 
     const unread = unreadCount ?? items.filter((i) => !i.read).length;
-    const accessibleName = unread > 0 ? `${label}, ${formatUnreadCount(unread)}` : label;
+    // The capped badge ("9+") is visible text, so it leads the name for
+    // speech-input users (WCAG 2.5.3). Under the cap the count is already in it.
+    const capped = unread > MAX_BADGE ? `${MAX_BADGE}+ ` : '';
+    const accessibleName = unread > 0 ? `${capped}${label}, ${formatUnreadCount(unread)}` : label;
     const headingId = React.useId();
     const contentRef = React.useRef<HTMLDivElement>(null);
 

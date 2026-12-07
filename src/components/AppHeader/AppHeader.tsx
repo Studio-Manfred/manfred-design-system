@@ -2,6 +2,7 @@ import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 import { Avatar } from '@/components/Avatar';
+import { avatarControlName } from './avatarName';
 import { Button } from '@/components/Button';
 import { Icon, type IconName } from '@/components/Icon';
 import { Logo, type LogoColor, type LogoVariant } from '@/components/Logo';
@@ -113,7 +114,11 @@ export interface AppHeaderUser {
   onAvatarClick?: () => void;
   /** Active state on the avatar control: ring + aria-current="page". */
   avatarActive?: boolean;
-  /** Accessible label for the avatar control, e.g. "Edit your profile". */
+  /**
+   * Accessible label for the avatar control, e.g. "Edit your profile". Without
+   * `avatarUrl` the visible initials lead the name ("JW, Edit your profile"),
+   * so speech-input users can say what they see (WCAG 2.5.3).
+   */
   avatarLabel?: string;
   /**
    * Turns the avatar into a menu button (STU-1001). When set (even to `[]`),
@@ -128,6 +133,8 @@ export interface AppHeaderUser {
   /**
    * Accessible name of the menu trigger (and the menu). Defaults to
    * `"Account menu for <name>"` (or the email), else `"Account menu"`.
+   * Without `avatarUrl` the visible initials lead the name
+   * (`"JW, Account menu for Jens Wedin"`), as for `avatarLabel`.
    */
   menuLabel?: string;
   /**
@@ -278,6 +285,7 @@ function AvatarControl({
     />
   );
   if (!interactive) return avatar;
+  const controlName = avatarControlName(label, initialsSource, u.avatarUrl);
 
   const controlCls = cn(
     'inline-flex rounded-full overflow-hidden',
@@ -298,7 +306,7 @@ function AvatarControl({
           u.onAvatarClick?.();
           onNavigate?.();
         }}
-        aria-label={label}
+        aria-label={controlName}
         {...activeAttr}
         className={controlCls}
       >
@@ -308,7 +316,7 @@ function AvatarControl({
   }
 
   return (
-    <a href={u.avatarHref} aria-label={label} {...activeAttr} className={controlCls}>
+    <a href={u.avatarHref} aria-label={controlName} {...activeAttr} className={controlCls}>
       {avatar}
     </a>
   );

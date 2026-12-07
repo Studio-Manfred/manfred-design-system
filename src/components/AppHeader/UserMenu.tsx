@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { Avatar } from '@/components/Avatar';
+import { avatarControlName } from './avatarName';
 import { Icon, type IconName } from '@/components/Icon';
 import { Separator } from '@/components/Separator';
 import {
@@ -85,7 +86,7 @@ export function UserMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={triggerLabel}
+        aria-label={avatarControlName(triggerLabel, initialsSource, avatarUrl)}
         className={cn(
           'inline-flex rounded-full overflow-hidden',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',

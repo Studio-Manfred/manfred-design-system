@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.41.0] - 2026-12-07
+
+Accessible names now start with the visible text (WCAG 2.5.3), and Storybook
+11 for development. No API change, but **consumer tests that find the
+AppHeader avatar or a capped NotificationBell by their exact name need the new
+names.**
+
 ### Changed
 
 - **Accessible names now start with the visible text** (WCAG 2.5.3, axe

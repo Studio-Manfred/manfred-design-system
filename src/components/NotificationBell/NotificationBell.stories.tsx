@@ -110,7 +110,7 @@ export const ManyUnread: Story = {
   args: { items: [], unreadCount: 14 },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const bell = canvas.getByRole('button', { name: 'Notifications, 14 unread' });
+    const bell = canvas.getByRole('button', { name: '9+ Notifications, 14 unread' });
     expect(bell).toHaveTextContent('9+');
   },
 };

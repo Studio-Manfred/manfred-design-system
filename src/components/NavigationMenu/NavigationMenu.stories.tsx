@@ -124,6 +124,18 @@ export const WithSubmenus: Story = {
           'links styled with `navigationMenuTriggerStyle()` for the rest.',
       },
     },
+    a11y: {
+      config: {
+        rules: [
+          // While a submenu is open, Radix renders a visually hidden
+          // <span aria-hidden tabindex=0> focus proxy after the trigger so Tab
+          // moves into the open panel. It is focusable and hidden by design,
+          // the same pattern as Dialog's focus guards; still there in
+          // @radix-ui/react-navigation-menu 1.4.3.
+          { id: 'aria-hidden-focus', enabled: false },
+        ],
+      },
+    },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

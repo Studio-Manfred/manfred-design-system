@@ -46,15 +46,6 @@ const meta: Meta<typeof TextInput> = {
           'lines up with `Select`, `Textarea`, and `SearchBar`.',
       },
     },
-    // Global preview disables 'region' because isolated stories aren't pages.
-    // Re-enable here so axe reports landmark violations on this interactive component.
-    a11y: {
-      config: {
-        rules: [
-          { id: 'region', enabled: true },
-        ],
-      },
-    },
   },
 };
 

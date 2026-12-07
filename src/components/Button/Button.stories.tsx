@@ -111,6 +111,19 @@ export const AllVariants: Story = {
           'brand-blue background so the `inverse` variant has somewhere to live.',
       },
     },
+    a11y: {
+      config: {
+        rules: [
+          // TEMPORARY. The vitest runner renders stories without Tailwind, so
+          // the inverse buttons are transparent with body text on the brand
+          // blue (2.07:1). Styled, they are white with blue text and pass; the
+          // runtime scan checks the real colours. Remove once the runner loads
+          // Tailwind (Linear: "Follow-up — Storybook test runner renders
+          // stories without Tailwind").
+          { id: 'color-contrast', enabled: false },
+        ],
+      },
+    },
   },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>

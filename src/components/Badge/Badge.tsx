@@ -55,7 +55,8 @@ const STATUS_VARIANTS: BadgeVariant[] = ['success', 'warning', 'error', 'info'];
  * Accessibility:
  * - Status variants prepend a visually hidden severity prefix
  *   ("success: ", "error: ", …) so colour is never the sole carrier of
- *   meaning. Generic `neutral` / `brand` skip this.
+ *   meaning. Generic `neutral` / `brand` skip this, and so does an
+ *   `aria-hidden` badge, which is never read.
  * - Renders as a `<span>` — when the badge represents a count next to a
  *   labelled control, place it inside the same accessible name (e.g.
  *   `aria-label="Notifications, 3 unread"` on the parent).
@@ -77,7 +78,9 @@ export function Badge({
   className,
   ...rest
 }: BadgeProps) {
-  const hasStatusPrefix = STATUS_VARIANTS.includes(variant!);
+  // An aria-hidden badge is never read, so the prefix would be dead text.
+  const hidden = rest['aria-hidden'] === true || rest['aria-hidden'] === 'true';
+  const hasStatusPrefix = STATUS_VARIANTS.includes(variant!) && !hidden;
 
   return (
     <span {...rest} className={cn(badgeVariants({ variant, size }), className)}>

@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Accessible names now start with the visible text** (WCAG 2.5.3, axe
+  `label-content-name-mismatch`). Speech-input users say what they see, so a
+  control's name has to contain its visible text.
+  - `AppHeader`: an avatar control without `avatarUrl` shows initials, and
+    they now lead its name: `"JW, Edit your profile"`,
+    `"JW, Account menu for Jens Wedin"`. A label that already starts with
+    the initials is left alone. With a photo the name is unchanged.
+  - `NotificationBell`: over 9 unread, the badge shows "9+", and that now
+    leads the name: `"9+ Notifications, 14 unread"`. At 9 or fewer the name
+    is unchanged.
+  - **Consumer tests** that find these controls by their exact name need the
+    new names.
+- **Storybook 10.6 → 11.0.2** (dev only; the published package is
+  unaffected). This removes `.storybook/vitest.setup.ts`, because
+  Storybook 11 applies `preview.ts` in tests by itself, and moves `storySort`
+  to `storySorts` in `.storybook/main.ts`. It adds `@testing-library/dom` as a
+  dev dependency (`storybook/test` no longer installs it) and bumps axe-core
+  4.13 → 4.14. Per-story `region` rule overrides that never took effect under
+  the old setup file were removed.
+
+### Fixed
+
+- **`Badge`: an `aria-hidden` status badge no longer renders the hidden
+  severity prefix** ("error: "). Nothing can read it there, and axe 4.14
+  counted it as visible text inside the parent control. Affects the
+  `NotificationBell` count badge.
+
 ## [0.40.1] - 2026-12-06
 
 No breaking changes. Keyboard fix for `Toaster` and a dev dependency sweep.

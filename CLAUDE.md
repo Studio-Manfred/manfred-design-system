@@ -112,7 +112,7 @@ Path alias `@/*` → `src/*` is wired in `tsconfig.json`, `vite.config.ts`, and 
 `vitest.config.ts` defines two projects run by the same runner:
 
 - **unit** — jsdom, `src/**/*.test.{ts,tsx}`, setup file at `src/test/setup.ts` which polyfills Radix-required browser APIs (`ResizeObserver`, `PointerEvent`, `hasPointerCapture`, `scrollIntoView`) that jsdom lacks.
-- **storybook** — real Chromium via `@vitest/browser-playwright`, driven by `@storybook/addon-vitest`, runs the `play` functions in `*.stories.tsx`. Loads `.storybook/vitest.setup.ts` via `setupFiles` so `setProjectAnnotations(preview)` runs explicitly — addon-vitest 10.3.5's auto-provisioning of preview annotations doesn't fully propagate `parameters.a11y.config.rules` to the runner, so the bridge is required for the rule disables in `preview.ts` to take effect.
+- **storybook** — real Chromium via `@vitest/browser-playwright`, driven by `@storybook/addon-vitest`, runs the `play` functions in `*.stories.tsx`. Storybook 11 applies `.storybook/preview.ts` (parameters, a11y rule disables, decorators) to tests by itself; there is no `vitest.setup.ts` bridge any more, and adding `setProjectAnnotations` to a setup file throws `SB_ADDON_VITEST_0002`. Known gap: the runner does not load Tailwind (the plugin is only in `vite.config.ts`), so stories render unstyled in tests and contrast is only really checked by the runtime scan. Tracked in the Linear doc "Follow-up — Storybook test runner renders stories without Tailwind".
 
 `npm run test` deliberately runs **only the unit project**. Storybook tests execute inside Storybook itself or via the runtime a11y scan. Do not try to run the storybook project from the CLI unless you need a browser-context smoke test.
 

@@ -107,7 +107,7 @@ Pass `user.onAvatarClick` (SPA) or `user.avatarHref` (link) to make the avatar n
 
 ### Account menu (`user.menuItems`)
 
-Pass `user.menuItems` (`AppHeaderUserMenuItem[]`: `{ label, onSelect?, href?, icon?, active? }`) to turn the desktop avatar into a menu button. The menu shows the user's name and email, the items, a separator, then a sign-out item built from `onSignOut` / `signOutLabel` — the outline sign-out button and the email no longer render in the bar. `user.menuLabel` names the trigger (default `"Account menu for <name>"`). `user.themeInMenu` moves the `themeToggle` control into the menu (activating it keeps the menu open). `user.avatarActive` still rings the avatar; put `active: true` on the matching item for `aria-current="page"`.
+Pass `user.menuItems` (`AppHeaderUserMenuItem[]`: `{ label, onSelect?, href?, icon?, active? }`) to turn the desktop avatar into a menu button. The menu shows the user's name and email, the items, a separator, then a sign-out item built from `onSignOut` / `signOutLabel` — the outline sign-out button and the email no longer render in the bar. `user.menuLabel` names the trigger (default `"Account menu for <name>"`). Without `avatarUrl` the avatar shows initials, and they lead the name (`"JW, Account menu for Jens Wedin"`; the same goes for `avatarLabel`), so speech-input users can say what they see. `user.themeInMenu` moves the `themeToggle` control into the menu (activating it keeps the menu open). `user.avatarActive` still rings the avatar; put `active: true` on the matching item for `aria-current="page"`.
 
 In the mobile drawer the items render as a plain list (a labelled `role="group"`), followed by the full-width sign-out button; the drawer avatar keeps `onAvatarClick` / `avatarHref` / `avatarLabel`.
 

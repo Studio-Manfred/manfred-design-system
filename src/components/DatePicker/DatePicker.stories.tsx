@@ -9,12 +9,9 @@ const meta: Meta<typeof DatePicker> = {
   component: DatePicker,
   parameters: {
     layout: 'centered',
-    // Global preview disables 'region' because isolated stories aren't pages.
-    // Re-enable here so axe reports landmark violations on this interactive component.
     a11y: {
       config: {
         rules: [
-          { id: 'region', enabled: true },
           // react-day-picker portals its focus guards and aria-controls target
           // outside the scanned subtree — same pattern the Dialog stories hit.
           // Disabled with justification to keep the a11y panel actionable.

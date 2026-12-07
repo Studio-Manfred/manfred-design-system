@@ -269,7 +269,7 @@ export const ProfileAvatar: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const avatar = canvas.getByRole('button', { name: 'Edit your profile' });
+    const avatar = canvas.getByRole('button', { name: 'JW, Edit your profile' });
     expect(avatar).toBeInTheDocument();
     expect(getComputedStyle(avatar).cursor).toBe('pointer'); // STU-886
   },
@@ -343,7 +343,7 @@ export const WithNotificationBell: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     // With the STU-1001 account menu: bell sits before the avatar menu; theme is in the menu.
-    expect(canvas.getByRole('button', { name: 'Account menu for Jens Wedin' })).toHaveAttribute(
+    expect(canvas.getByRole('button', { name: 'JW, Account menu for Jens Wedin' })).toHaveAttribute(
       'aria-haspopup',
       'menu',
     );
@@ -447,14 +447,14 @@ export const AccountMenu: Story = {
     expect(canvas.queryByRole('button', { name: 'Log out' })).not.toBeInTheDocument();
     expect(canvas.queryByRole('button', { name: /theme:/i })).not.toBeInTheDocument();
 
-    const trigger = canvas.getByRole('button', { name: 'Account menu for Jens Wedin' });
+    const trigger = canvas.getByRole('button', { name: 'JW, Account menu for Jens Wedin' });
     expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
 
     // Keyboard open → first item focused.
     trigger.focus();
     await userEvent.keyboard('{ArrowDown}');
-    const menu = await body.findByRole('menu', { name: 'Account menu for Jens Wedin' });
+    const menu = await body.findByRole('menu', { name: 'JW, Account menu for Jens Wedin' });
     const items = within(menu).getAllByRole('menuitem');
     expect(items.map((i) => i.textContent)).toEqual(['Profile', 'Theme: System', 'Log out']);
     await waitFor(() => expect(items[0]).toHaveFocus());

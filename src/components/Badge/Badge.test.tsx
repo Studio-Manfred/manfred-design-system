@@ -30,6 +30,19 @@ describe('Badge', () => {
     },
   );
 
+  // An aria-hidden badge (e.g. the NotificationBell count) is never read, so
+  // the prefix is dead text. axe 4.14 also counts it as visible text inside the
+  // parent control and fails label-content-name-mismatch.
+  it('an aria-hidden status badge drops the hidden prefix', () => {
+    const { container } = render(
+      <Badge variant="error" aria-hidden="true">
+        3
+      </Badge>,
+    );
+    expect(container.querySelector('.sr-only')).not.toBeInTheDocument();
+    expect(container.firstChild).toHaveTextContent(/^3$/);
+  });
+
   it('neutral & brand do NOT add a status prefix', () => {
     const { container } = render(<Badge variant="brand">Label</Badge>);
     expect(container.querySelector('.sr-only')).not.toBeInTheDocument();

@@ -142,11 +142,12 @@ export const InteractiveAsButton: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    // The Card surface itself is the interactive control — role="button" +
-    // aria-label make it the named target, separate from any inner Button.
+    // The Card surface itself is the interactive control. Its name comes from
+    // the visible content, so speech-input users can say what they see
+    // (label-content-name-mismatch).
     // This is the contract the Default story can't cover; Default clicks an
     // inner Button, not the Card surface.
-    const card = canvas.getByRole('button', { name: 'Open performance details' });
+    const card = canvas.getByRole('button', { name: /^Open rate/ });
     expect(card).toBeInTheDocument();
     // tabIndex={0} makes the card keyboard-reachable. Focusing then asserting
     // covers the contract without relying on the surrounding tab order of the
@@ -175,7 +176,6 @@ export const InteractiveAsButton: Story = {
           console.log('activated');
         }
       }}
-      aria-label="Open performance details"
     >
       <CardTitle as="h3">Open rate</CardTitle>
       <CardDescription>Click to view details</CardDescription>

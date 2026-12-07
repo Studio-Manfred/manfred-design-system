@@ -351,6 +351,34 @@ describe('AppHeader — theme cycle', () => {
   });
 });
 
+describe('AppHeader — avatar names start with the visible initials', () => {
+  // label-content-name-mismatch: without a photo the avatar shows initials,
+  // and speech-input users say what they see ("click JW").
+  it('a profile avatar without a photo is named "<initials>, <label>"', () => {
+    render(<AppHeader user={{ name: 'Jens Wedin', onAvatarClick: () => {}, avatarLabel: 'Edit your profile' }} />);
+    expect(screen.getByRole('button', { name: 'JW, Edit your profile' })).toBeInTheDocument();
+  });
+
+  it('a profile avatar with a photo keeps the plain label', () => {
+    render(
+      <AppHeader
+        user={{ name: 'Jens Wedin', avatarUrl: '/me.jpg', onAvatarClick: () => {}, avatarLabel: 'Edit your profile' }}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Edit your profile' })).toBeInTheDocument();
+  });
+
+  it('a label that already starts with the initials is not prefixed twice', () => {
+    render(<AppHeader user={{ name: 'Jens Wedin', onAvatarClick: () => {}, avatarLabel: 'JW profile' }} />);
+    expect(screen.getByRole('button', { name: 'JW profile' })).toBeInTheDocument();
+  });
+
+  it('the account menu trigger without a photo is named "<initials>, Account menu for <name>"', () => {
+    render(<AppHeader user={{ name: 'Jens Wedin', menuItems: [] }} />);
+    expect(screen.getByRole('button', { name: 'JW, Account menu for Jens Wedin' })).toBeInTheDocument();
+  });
+});
+
 describe('AppHeader — clickable profile avatar', () => {
   it('renders the avatar as a button when onAvatarClick is set, firing on click', async () => {
     const onAvatarClick = vi.fn();
@@ -360,7 +388,7 @@ describe('AppHeader — clickable profile avatar', () => {
         user={{ name: 'Jens Wedin', onAvatarClick, avatarLabel: 'Edit your profile', onSignOut: () => {} }}
       />,
     );
-    await user.click(screen.getByRole('button', { name: 'Edit your profile' }));
+    await user.click(screen.getByRole('button', { name: 'JW, Edit your profile' }));
     expect(onAvatarClick).toHaveBeenCalledOnce();
   });
 
@@ -370,7 +398,7 @@ describe('AppHeader — clickable profile avatar', () => {
         user={{ name: 'Jens Wedin', avatarHref: '/profile', avatarLabel: 'Profile', onSignOut: () => {} }}
       />,
     );
-    expect(screen.getByRole('link', { name: 'Profile' })).toHaveAttribute('href', '/profile');
+    expect(screen.getByRole('link', { name: 'JW, Profile' })).toHaveAttribute('href', '/profile');
   });
 
   it('marks the avatar control aria-current="page" when avatarActive', () => {
@@ -379,7 +407,7 @@ describe('AppHeader — clickable profile avatar', () => {
         user={{ name: 'Jens', onAvatarClick: () => {}, avatarActive: true, avatarLabel: 'Profile', onSignOut: () => {} }}
       />,
     );
-    expect(screen.getByRole('button', { name: 'Profile' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('button', { name: 'J, Profile' })).toHaveAttribute('aria-current', 'page');
   });
 
   it('keeps the avatar display-only when no avatar action is set', () => {
@@ -398,7 +426,7 @@ describe('AppHeader — clickable profile avatar', () => {
       />,
     );
     expect(screen.queryByRole('link', { name: 'Profile' })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Profile' }));
+    await user.click(screen.getByRole('button', { name: 'J, Profile' }));
     expect(onAvatarClick).toHaveBeenCalledOnce();
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('`user.avatarHref` ignored'));
     warn.mockRestore();
@@ -411,7 +439,7 @@ describe('AppHeader — clickable profile avatar', () => {
 
     await user.click(screen.getByRole('button', { name: 'Open menu' }));
     const dialog = await screen.findByRole('dialog');
-    await user.click(within(dialog).getByRole('button', { name: 'Profile' }));
+    await user.click(within(dialog).getByRole('button', { name: 'J, Profile' }));
 
     expect(onAvatarClick).toHaveBeenCalledOnce();
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
@@ -592,7 +620,7 @@ describe('AppHeader — user menu (STU-1001)', () => {
         {...props}
       />,
     );
-    const trigger = screen.getByRole('button', { name: 'Account menu for Jens Wedin' });
+    const trigger = screen.getByRole('button', { name: 'JW, Account menu for Jens Wedin' });
     return { ue, trigger, onSignOut, onProfile, onSettings };
   }
 
@@ -613,7 +641,7 @@ describe('AppHeader — user menu (STU-1001)', () => {
   it('opens on click: labelled menu with name/email header, items, separator and sign-out; first item focused', async () => {
     const { ue, trigger } = setup();
     await ue.click(trigger);
-    const menu = await screen.findByRole('menu', { name: 'Account menu for Jens Wedin' });
+    const menu = await screen.findByRole('menu', { name: 'JW, Account menu for Jens Wedin' });
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
     const items = within(menu).getAllByRole('menuitem');
     expect(items.map((i) => i.textContent)).toEqual(['Profile', 'Settings', 'Log out']);
@@ -727,11 +755,11 @@ describe('AppHeader — user menu (STU-1001)', () => {
     const { unmount } = render(
       <AppHeader user={{ name: 'Jens', menuLabel: 'Your account', menuItems: [] }} />,
     );
-    expect(screen.getByRole('button', { name: 'Your account' })).toHaveAttribute('aria-haspopup', 'menu');
+    expect(screen.getByRole('button', { name: 'J, Your account' })).toHaveAttribute('aria-haspopup', 'menu');
     unmount();
     render(<AppHeader user={{ email: 'jens@studiomanfred.com', menuItems: [] }} />);
     expect(
-      screen.getByRole('button', { name: 'Account menu for jens@studiomanfred.com' }),
+      screen.getByRole('button', { name: 'J, Account menu for jens@studiomanfred.com' }),
     ).toBeInTheDocument();
     // The email is in the menu header, not repeated in the bar.
     expect(screen.queryByText('jens@studiomanfred.com')).not.toBeInTheDocument();
@@ -826,7 +854,7 @@ describe('AppHeader — user menu (STU-1001)', () => {
   it('sign-out only: no separator, default "Sign out" label', async () => {
     const ue = userEvent.setup();
     render(<AppHeader user={{ name: 'Jens', onSignOut: () => {}, menuItems: [] }} />);
-    await ue.click(screen.getByRole('button', { name: 'Account menu for Jens' }));
+    await ue.click(screen.getByRole('button', { name: 'J, Account menu for Jens' }));
     const menu = await screen.findByRole('menu');
     expect(within(menu).queryByRole('separator')).not.toBeInTheDocument();
     expect(within(menu).getByRole('menuitem', { name: 'Sign out' })).toBeInTheDocument();
@@ -879,11 +907,11 @@ describe('AppHeader — user menu + pinnedActions together (STU-1001 × STU-1002
     const controls = Array.from(header.querySelectorAll('input, button'))
       .map((el) => el.getAttribute('aria-label') ?? el.textContent)
       .filter((n) => n !== 'Open menu');
-    expect(controls).toEqual(['Search', 'CTA', 'Bell', 'Account menu for Jens Wedin']);
+    expect(controls).toEqual(['Search', 'CTA', 'Bell', 'JW, Account menu for Jens Wedin']);
     expect(screen.queryByRole('button', { name: /theme:/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Log out' })).not.toBeInTheDocument();
 
-    await ue.click(screen.getByRole('button', { name: 'Account menu for Jens Wedin' }));
+    await ue.click(screen.getByRole('button', { name: 'JW, Account menu for Jens Wedin' }));
     const menu = await screen.findByRole('menu');
     expect(within(menu).getAllByRole('menuitem').map((i) => i.textContent)).toEqual([
       'Profile',
@@ -898,7 +926,7 @@ describe('AppHeader — user menu + pinnedActions together (STU-1001 × STU-1002
     const names = Array.from(header.querySelectorAll('button')).map(
       (el) => el.getAttribute('aria-label') ?? el.textContent,
     );
-    expect(names.indexOf('Account menu for Jens Wedin')).toBeLessThan(
+    expect(names.indexOf('JW, Account menu for Jens Wedin')).toBeLessThan(
       names.findIndex((n) => /^Theme:/.test(n ?? '')),
     );
   });

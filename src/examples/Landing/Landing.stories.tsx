@@ -243,12 +243,9 @@ function CtaBannerSection() {
   return (
     <section aria-labelledby="cta-banner-heading">
       <Container size="xl" padded>
-        <Card
-          as="section"
-          padding="lg"
-          className="bg-accent text-accent-foreground border-transparent"
-          aria-labelledby="cta-banner-heading"
-        >
+        {/* The outer <section> is the landmark; a second one with the same
+            name fails landmark-unique, so the card is a plain box. */}
+        <Card padding="lg" className="bg-accent text-accent-foreground border-transparent">
           <VStack gap={4} align="center" className="text-center py-6">
             <Typography variant="headline3" as="h2" id="cta-banner-heading">
               {ctaBanner.heading}
